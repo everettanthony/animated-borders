@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Borders</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <div class="stroke" style="mask: url(#featuredMask);"></div>
+            <svg class="mask" width="100" height="100">
+                <mask id="featuredMask">
+                    <rect x="1" y="1" width="100" height="100" fill="none" stroke="white" stroke-width="1" fill-rule="evenodd" rx="12" ry="12"></rect>
+                </mask>
+            </svg>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #157ef9;
+    background: linear-gradient(180deg,rgba(17, 125, 251, 1) 0%, rgba(118, 188, 252, 1) 100%);
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+svg:not(:root) {
+    overflow-clip-margin: content-box;
+    overflow: hidden;
+}
+
+:not(svg) {
+    transform-origin: 0px 0px;
+}
+
+.container {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+}
+
+.box {
+    align-items: flex-start;
+    backdrop-filter: blur(4px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 290px;
+    overflow: hidden;
+    position: relative;
+    width: 290px;
+    z-index: 2;
+
+    @media (min-width: 768px) {
+        height: 500px;
+        width: 500px;        
+    }
+
+    &::before {
+        background: linear-gradient(to bottom, rgba(27,27,27,.05), rgba(27,27,27,.1));
+        border-radius: 10px;
+        content: '';
+        height: calc(100% - 2px);
+        left: 1px;
+        position: absolute;
+        top: 1px;
+        width: calc(100% - 2px);
+    }
+}
+
+.stroke {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+
+    &::after {
+        aspect-ratio: 1 / 1;
+        background-image: conic-gradient(at 50% 50%, rgba(255,255,255, .66) 0deg, rgba(255,255,255, .1) 20deg, rgba(255,255,255, .1) 120deg, rgba(255,255,255, 1) 180deg, rgba(255,255,255, .1) 240deg, rgba(255,255,255, .1) 340deg, rgba(255,255,255, .66) 1turn);
+        content: '';
+        position: absolute;
+        min-height: 178%;
+        min-width: 178%;
+        animation: animateBorder 10s linear infinite;
+    }
+}
+
+.mask {
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+
+    rect {
+        height: calc(100% - 2px);  
+        width: calc(100% - 2px);
+    }
+}
+
+@keyframes animateBorder {
+    0% {
+        transform: rotate(0deg);
+    }   
+    100% {
+        transform: rotate(1turn);
+    }
+}
